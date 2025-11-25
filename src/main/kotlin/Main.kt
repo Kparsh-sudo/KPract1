@@ -1,14 +1,25 @@
 import java.lang.Exception
+import javax.swing.plaf.DesktopIconUI
 
 fun main(args: Array<String>) {
-    val likes = readln().toInt()
+    val sum = readln().toDouble()
+    val post = readln().toBoolean()
+    val message = "Покупатель заплатил $sum и он "+ if (post) "является постоянным: " + "скидка ${skidka(sum, post)}, итого ${sum-skidka(sum, post)}" else "не является постоянным: "+ "скидка ${skidka(sum, post)}, итого ${sum-skidka(sum, post)}"
+    println(message)
+}
 
-    val ending = when
-    {
-        likes % 10 == 1 && likes % 100 != 11 -> "лайк"
-        likes % 10 in 2..4 && likes % 100 !in 12..14 -> "лайка"
-        else -> "лайков"
+fun skidka(n:Double, a:Boolean) :Double{
+    var skid:Double  = when{
+        n in 0.0..1000.0 ->0.0
+        n in 1001.0..10000.0 -> 100.0
+        n in 10001.0..Double.MAX_VALUE ->n * 0.05
+        else ->0.0
     }
-
-    println("$likes $ending")
+    if (a) {
+        skid += n * 0.01
+        return skid
+    }
+    else{
+        return skid
+    }
 }
